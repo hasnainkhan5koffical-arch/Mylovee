@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Saniya ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Segoe UI', cursive;
+    min-height:100vh;
+    background:linear-gradient(-45deg,#ff4e8a,#ff1f6b,#ff9ecf,#ff6fa5);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    margin-top:20px;
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,255,255,0.3);
+}
+
+.kissGif{
+    width:220px;
+    border-radius:15px;
+    margin:15px 0;
+}
+
+.folder{
+    background:white;
+    color:#ff0066;
+    padding:12px;
+    margin:10px 0;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.content{
+    display:none;
+    padding:10px;
+    margin-bottom:10px;
+    background:#fff0f5;
+    color:#ff0066;
+    border-radius:12px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:#ff0066;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+#proposal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    color:white;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946f2c3e1e.mp3?filename=romantic-love-126151.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>Happy Valentine’s Day ❤️</h1>
+<h2>My Beautiful Saniya 💖</h2>
+
+<!-- WORKING KISS GIF WITH AUTO BACKUP -->
+<img class="kissGif"
+src="https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif"
+onerror="this.onerror=null; this.src='https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif';">
+
+<p>
+Saniya… ❤️  
+Tum meri zindagi ka sabse khoobsurat hissa ho.  
+Tumhari muskaan meri roshni hai, tumhari awaaz mera sukoon.  
+Har din main bas ek hi dua karta hoon —  
+ki tum hamesha meri zindagi ka hissa raho 💕  
+</p>
+
+<h3>Forever Yours — Afjal 💌</h3>
+
+<div class="folder" onclick="toggle(1)">💌 Open My Heart</div>
+<div id="box1" class="content">I Love You My Love ❤️</div>
+
+<div class="folder" onclick="toggle(2)">🌹 Special For You</div>
+<div id="box2" class="content">Love You Mayavati 💕</div>
+
+<div class="folder" onclick="toggle(3)">🥺 Sorry & Hug</div>
+<div id="box3" class="content">Bbu gussa mat hua karo… Sorry ❤️</div>
+
+<button onclick="showProposal()">💍 Click For My Proposal 💍</button>
+<button onclick="playMusic()">🎵 Play Romantic Music</button>
+
+</div>
+
+<div id="proposal">
+<h1>Saniya ❤️</h1>
+
+<!-- PROPOSAL GIF WITH BACKUP -->
+<img class="kissGif"
+src="https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif"
+onerror="this.onerror=null; this.src='https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif';">
+
+<h2>Will You Stay With Me Forever? 💖</h2>
+<button onclick="closeProposal()">Yes My Love 💕</button>
+</div>
+
+<script>
+function toggle(num){
+    let box=document.getElementById("box"+num);
+    box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function showProposal(){
+    document.getElementById("proposal").style.display="flex";
+}
+
+function closeProposal(){
+    alert("I Love You Forever Saniya ❤️ — Afjal");
+    document.getElementById("proposal").style.display="none";
+}
+
+function playMusic(){
+    let music=document.getElementById("music");
+    music.volume=0.6;
+    music.play();
+}
+
+/* Floating hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*15+15+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},700);
+</script>
+
+</body>
+</html>
